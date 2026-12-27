@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ d.name }} <span class="muted" style="font-size:1rem">{{ d.classes[0] }} se {{ d.classes[-1] }}</span></h1>
+<p class="muted">Board chunein.</p>
+<div class="grid">
+  {% for b in boards %}
+  <a class="stat" href="{{ url_for('admin_board', level=slug(d.name), board=slug(b)) }}">
+    <b>{{ b }}</b>
+    <span class="muted">Classes: {{ info[b] }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

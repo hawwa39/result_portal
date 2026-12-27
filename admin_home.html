@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Admin Dashboard</h1>
+<div class="grid" style="margin-bottom:16px">
+  {% for name, n in counts.items() %}
+  <div class="stat"><b>{{ n }}</b><span class="muted">{{ name }}</span></div>
+  {% endfor %}
+</div>
+
+<h2>Kis teacher ne marks submit kiye</h2>
+<div class="scroll">
+<table>
+  <tr><th>Class</th><th>Subject</th><th>Teacher</th><th>Marks</th><th>Status</th><th></th></tr>
+  {% for s in subjects %}
+  <tr>
+    <td><a href="{{ url_for('admin_class', class_id=s.class_id) }}">{{ s.class_name }}{% if s.group_name %} - {{ s.group_name }}{% endif %}</a><br>
+      <span class="muted">{{ s.level }}{% if s.board %}, {{ s.board }}{% endif %}</span></td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.teacher_name or '-' }}</td>
+    <td>{{ s.n_entered }} / {{ s.n_students }}</td>
+    <td>{{ 'Submit ho gaye' if s.submitted else 'Baqi hai' }}</td>
+    <td>
+      {% if s.submitted %}
+      <form method="post" action="{{ url_for('admin_subject_reopen', subject_id=s.id) }}" class="inline">
+        <input type="hidden" name="from" value="home">
+        <button type="submit">Dobara kholein</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">Abhi koi subject nahi. Class ke page se subjects add karein.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

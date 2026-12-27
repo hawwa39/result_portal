@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Result generate karein</h1>
+<p class="muted">Class chunein. Us class ke sab bachon ka result ek saath ban jata hai.</p>
+{% for level in LEVELS %}
+<h2>{{ level }}</h2>
+<div class="scroll">
+<table>
+  <tr><th>Board</th><th>Class</th><th>Students</th><th>Marks</th><th></th></tr>
+  {% for c in classes if c.level == level %}
+  <tr>
+    <td>{{ c.board or '-' }}</td>
+    <td><b>{{ label(c) }}</b></td>
+    <td>{{ c.n_students }}</td>
+    <td>{% if not c.n_subjects %}Subject nahi{% elif c.n_pending %}{{ c.n_pending }} baqi{% else %}Sab mukammal{% endif %}</td>
+    <td><a href="{{ url_for('admin_result', class_id=c.id) }}">Result dekhein</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">Is level mein abhi koi class nahi.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endfor %}
+{% endblock %}

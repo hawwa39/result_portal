@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<style>
+.sheet{max-width:640px;margin:0 auto 16px;background:#fff;border:2px solid #0f4c5c;border-radius:6px;padding:20px}
+.sheet h2{text-align:center;margin:0;color:#0f4c5c}
+@media print{.hero,.noprint,body::before{display:none!important}body{background:#fff}main{margin:0 auto}}
+</style>
+<p class="noprint"><a href="{{ url_for('admin_result', class_id=c.id) }}">&larr; Result par wapas</a></p>
+{% if pending %}<div class="flash noprint">Kuch subjects ke marks abhi submit nahi hue. Yeh marksheet final nahi.</div>{% endif %}
+<div class="sheet">
+  <h2>Public School Hyderabad</h2>
+  <p style="text-align:center"><b>MARKSHEET</b><br>{{ label(c) }} ({{ c.level }}{% if c.board %}, {{ c.board }}{% endif %})</p>
+  <p>Naam: <b>{{ r.student.name }}</b> &nbsp;&nbsp; Roll no: <b>{{ r.student.roll_no }}</b></p>
+  <table>
+    <tr><th>Subject</th><th>Total</th><th>Obtained</th></tr>
+    {% for x in r.cells %}
+    <tr><td>{{ x.subject.name }}</td><td>{{ x.subject.total_marks }}</td><td>{{ '-' if x.value is none else x.value|fmt }}</td></tr>
+    {% endfor %}
+    <tr><th>Total</th><th>{{ maximum }}</th><th>{{ r.total|fmt }}</th></tr>
+  </table>
+  <p>Percentage: <b>{{ r.percent|fmt }}%</b> &nbsp; Grade: <b>{{ r.grade }}</b> &nbsp; Result: <b>{{ 'PASS' if r.passed else 'FAIL' }}</b> &nbsp; Position: <b>{{ r.position }}</b></p>
+</div>
+<p class="noprint" style="text-align:center"><button type="button" onclick="window.print()">Print karein</button></p>
+{% endblock %}

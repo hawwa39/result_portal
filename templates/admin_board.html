@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+{% if bd %}
+  <p><a href="{{ url_for('admin_level', level=slug(d.name)) }}">&larr; {{ d.name }}</a></p>
+  <h1>{{ d.name }} <span class="muted" style="font-size:1rem">&rsaquo; {{ bd }}</span></h1>
+  <div class="card">
+    <form method="post" class="row">
+      <div>
+        <label>Class</label>
+        <select name="name">
+          {% for n in class_options %}<option>{{ n }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Group</label>
+        <select name="group">
+          {% for g in d.groups %}<option>{{ g }}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit">Class add karein</button>
+    </form>
+  </div>
+{% else %}
+  <h1>{{ d.name }} <span class="muted" style="font-size:1rem">{{ d.classes[0] }} se {{ d.classes[-1] }} &middot; board nahi</span></h1>
+{% endif %}
+
+<div class="scroll">
+<table>
+  <tr><th>Class</th><th>Students</th><th>Subjects</th><th></th></tr>
+  {% for c in classes %}
+  <tr>
+    <td><b>{{ label(c) }}</b></td>
+    <td>{{ c.n_students }}</td>
+    <td>{{ c.n_subjects }}</td>
+    <td>
+      <a href="{{ url_for('admin_class', class_id=c.id) }}" style="background:#0f4c5c;color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none;font-size:.85rem;margin-right:6px">Manage</a>
+      {% if bd %}
+      <form method="post" action="{{ url_for('admin_class_delete', class_id=c.id) }}" class="inline"
+            onsubmit="return confirm('Class aur uska sara data delete ho jayega. Pakka?')">
+        <button type="submit" class="danger">Delete</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">Abhi koi class nahi. Upar se class add karein.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

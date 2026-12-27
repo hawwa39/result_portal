@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="{{ url_for('admin_results') }}">&larr; Results</a></p>
+<h1>Result: {{ label(c) }} <span class="muted" style="font-size:1rem">{{ c.level }}{% if c.board %}, {{ c.board }}{% endif %}</span></h1>
+{% if pending %}
+<div class="flash">Dhyan dein: in subjects ke marks submit nahi hue (jo marks likhe nahi gaye wo 0 gine ja rahe hain):
+  {% for s in pending %}{{ s.name }} ({{ s.teacher_name or 'teacher nahi' }}){{ ', ' if not loop.last }}{% endfor %}</div>
+{% endif %}
+{% if not subjects or not rows %}
+<div class="card muted">Result ke liye is class mein students aur subjects dono zaroori hain.</div>
+{% else %}
+<p>Students: <b>{{ rows|length }}</b> &nbsp; Pass: <b>{{ rows|selectattr('passed')|list|length }}</b> &nbsp; Fail: <b>{{ rows|rejectattr('passed')|list|length }}</b></p>
+<div class="scroll">
+<table>
+  <tr><th>Roll</th><th>Naam</th>{% for s in subjects %}<th>{{ s.name }} (/{{ s.total_marks }})</th>{% endfor %}<th>Total</th><th>%</th><th>Grade</th><th>Result</th><th>Position</th><th></th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.student.roll_no }}</td>
+    <td>{{ r.student.name }}</td>
+    {% for x in r.cells %}<td{% if x.failed %} style="color:#b3261e;font-weight:600"{% endif %}>{{ '-' if x.value is none else x.value|fmt }}</td>{% endfor %}
+    <td><b>{{ r.total|fmt }}</b></td>
+    <td>{{ r.percent|fmt }}</td>
+    <td>{{ r.grade }}</td>
+    <td>{{ 'Pass' if r.passed else 'Fail' }}</td>
+    <td>{{ r.position }}</td>
+    <td><a href="{{ url_for('admin_marksheet', class_id=c.id, student_id=r.student.id) }}">Marksheet</a></td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="{{ url_for('teacher_home') }}">&larr; Mere subjects</a></p>
+<h1>{{ s.name }}</h1>
+<p class="muted">
+  {{ s.level }}{% if s.board %}, {{ s.board }}{% endif %}
+  &middot; {{ s.class_name }}{% if s.group_name %} - {{ s.group_name }}{% endif %}
+  &middot; Total marks: <b>{{ s.total_marks }}</b>
+</p>
+{% if s.submitted %}
+<div class="flash ok">Marks submit ho chuke hain. Tabdeeli ke liye admin se kahein.</div>
+{% endif %}
+
+<form method="post">
+<div class="scroll">
+<table>
+  <tr><th>Roll no</th><th>Naam</th><th style="text-align:center">Marks (/{{ s.total_marks }})</th></tr>
+  {% for st in students %}
+  <tr>
+    <td>{{ st.roll_no }}</td>
+    <td>{{ st.name }}</td>
+    <td style="text-align:center">
+      <input name="m_{{ st.id }}" type="number" inputmode="decimal" step="any" min="0" max="{{ s.total_marks }}"
+             value="{% if st.id in marks %}{{ marks[st.id]|fmt }}{% endif %}"
+             {% if s.submitted %}disabled{% endif %}
+             style="width:100px;text-align:center;font-size:1.1rem">
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3" class="muted">Is class mein abhi koi student nahi. Admin se kahein.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% if not s.submitted and students %}
+<p>
+  <button type="submit" name="action" value="save" style="background:#fff;color:#0f4c5c;border:1px solid #0f4c5c">Draft save karein</button>
+  <button type="submit" name="action" value="submit"
+          onclick="return confirm('Submit ke baad marks lock ho jayenge. Submit karein?')">Final submit karein</button>
+</p>
+{% endif %}
+</form>
+{% endblock %}

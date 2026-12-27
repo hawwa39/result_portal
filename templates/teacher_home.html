@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Mere subjects</h1>
+{% for r in rows %}
+<div class="card row" style="align-items:center">
+  <div>
+    <b style="font-size:1.1rem">{{ r.name }}</b><br>
+    <span class="muted">
+      {{ r.level }}{% if r.board %}, {{ r.board }}{% endif %}
+      &middot; {{ r.class_name }}{% if r.group_name %} - {{ r.group_name }}{% endif %}
+      &middot; Total {{ r.total_marks }}
+    </span>
+  </div>
+  <div>{{ r.n_entered }} / {{ r.n_students }} bachon ke marks</div>
+  <div>
+    {% if r.submitted %}
+      <span style="background:#e3f4ea;color:#1b7f4b;padding:3px 10px;border-radius:99px;font-size:.85rem;font-weight:600">Submit ho gaye</span>
+    {% else %}
+      <span style="background:#fff0d9;color:#a85d00;padding:3px 10px;border-radius:99px;font-size:.85rem;font-weight:600">Baqi hai</span>
+    {% endif %}
+  </div>
+  <a href="{{ url_for('teacher_marks', subject_id=r.id) }}"
+     style="background:#0f4c5c;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600">
+    {% if r.submitted %}Dekhein{% else %}Marks likhein{% endif %}
+  </a>
+</div>
+{% else %}
+<div class="card muted">Abhi aap ko koi subject nahi diya gaya. Admin se rabta karein.</div>
+{% endfor %}
+{% endblock %}
